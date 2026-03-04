@@ -1,0 +1,70 @@
+.settings { border-radius:20px; padding:16px 18px; margin-bottom:14px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center; }
+.settingGroup { text-align:center; }
+.settingLabel { font-size:.72rem; font-weight:700; color:#64748b; text-transform:uppercase; letter-spacing:.8px; margin-bottom:8px; }
+.btnRow { display:flex; gap:8px; }
+.snBtn { padding:7px 14px; border-radius:50px; border:1.5px solid rgba(255,255,255,0.18); background:rgba(255,255,255,0.07); color:#fff; font-size:.78rem; font-weight:600; cursor:pointer; transition:all .2s; }
+.snBtn:hover { background:rgba(255,255,255,0.18); transform:translateY(-1px); }
+.snActive { background:linear-gradient(135deg,#10b981,#06b6d4) !important; border-color:#34d399 !important; box-shadow:0 4px 14px rgba(16,185,129,0.45); }
+
+.scoreBar { display:flex; gap:10px; margin-bottom:14px; justify-content:center; }
+.scoreBox { border-radius:14px; padding:10px 14px; text-align:center; flex:1; max-width:100px; }
+.bestBox { border-color:rgba(251,191,36,0.4) !important; }
+.scoreVal { font-size:1.5rem; font-weight:800; color:#fff; }
+.scoreLabel { font-size:.62rem; color:#64748b; text-transform:uppercase; letter-spacing:.5px; margin-top:2px; }
+
+/* Board */
+.boardWrap {
+  border-radius:20px; padding:8px; margin-bottom:14px;
+  position:relative; width:100%; max-width:480px; align-self:center;
+}
+.board {
+  display:grid;
+  width:100%;
+  background:#0d1117;
+  border-radius:14px;
+  overflow:hidden;
+  aspect-ratio:1;
+}
+.cell {
+  display:flex; align-items:center; justify-content:center;
+  aspect-ratio:1;
+  font-size:clamp(10px, 3.8vw, 22px);
+  line-height:1;
+  background: transparent;
+  transition: background 0.05s;
+}
+.cellEven { background: rgba(255,255,255,0.018); }
+
+.emoji { display:block; line-height:1; user-select:none; }
+.food  { animation: foodBounce 0.8s ease-in-out infinite alternate; }
+.tail  { opacity: 0.75; }
+
+@keyframes foodBounce {
+  from { transform: scale(0.9); }
+  to   { transform: scale(1.1); }
+}
+
+/* Overlay */
+.overlay {
+  position:absolute; inset:8px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:12px; background:rgba(13,17,23,0.88); backdrop-filter:blur(4px);
+  border-radius:14px; padding:24px; text-align:center;
+}
+.overlayEmoji { font-size:3.2rem; animation:float 3s ease-in-out infinite; }
+.overlayTitle {
+  font-size:1.5rem; font-weight:900;
+  background:linear-gradient(90deg,#10b981,#06b6d4);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+.overlaySub { font-size:.78rem; color:#94a3b8; max-width:260px; line-height:1.5; }
+.keyHint { font-size:.7rem; color:#475569; }
+
+.hint { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); border-radius:14px; padding:11px 14px; margin-bottom:12px; font-size:.78rem; line-height:1.5; color:#e2e8f0; display:flex; align-items:flex-start; gap:7px; }
+.controls { display:flex; gap:8px; justify-content:center; margin-bottom:14px; flex-wrap:wrap; }
+
+.tips { border-radius:14px; padding:12px 14px; margin-bottom:16px; }
+.tips h3 { font-size:.72rem; color:#34d399; margin-bottom:7px; letter-spacing:1px; text-transform:uppercase; }
+.tipsGrid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.tipItem { background:rgba(255,255,255,0.04); border-radius:10px; padding:7px 9px; font-size:.7rem; color:#94a3b8; line-height:1.4; border-left:3px solid #10b981; }
+.tipItem strong { color:#e2e8f0; display:block; margin-bottom:2px; }

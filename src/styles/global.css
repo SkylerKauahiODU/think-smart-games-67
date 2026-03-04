@@ -1,0 +1,133 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  min-height: 100vh;
+  background: #0a0a1a;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* ── Orbs ─────────────────────────────── */
+.bg-orb {
+  position: fixed; border-radius: 50%;
+  filter: blur(90px); opacity: 0.5;
+  pointer-events: none; z-index: 0;
+  animation: orb-drift linear infinite;
+}
+.orb1 { width:550px;height:550px;background:radial-gradient(circle,#7c3aed,#4f46e5);top:-150px;left:-150px;animation-duration:20s; }
+.orb2 { width:450px;height:450px;background:radial-gradient(circle,#ec4899,#f97316);top:25%;right:-150px;animation-duration:24s;animation-delay:-7s; }
+.orb3 { width:400px;height:400px;background:radial-gradient(circle,#06b6d4,#10b981);bottom:-120px;left:10%;animation-duration:28s;animation-delay:-13s; }
+.orb4 { width:320px;height:320px;background:radial-gradient(circle,#f59e0b,#ef4444);bottom:15%;right:8%;animation-duration:22s;animation-delay:-5s; }
+.orb5 { width:280px;height:280px;background:radial-gradient(circle,#a855f7,#06b6d4);top:50%;left:3%;animation-duration:26s;animation-delay:-10s; }
+@keyframes orb-drift {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(45px,-40px) scale(1.08); }
+  50%  { transform: translate(-35px,55px) scale(0.94); }
+  75%  { transform: translate(60px,28px) scale(1.05); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* ── Mesh ─────────────────────────────── */
+.bg-mesh {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 52px 52px;
+}
+
+/* ── Glass ────────────────────────────── */
+.glass {
+  background: rgba(255,255,255,0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.13);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* ── Shared buttons ───────────────────── */
+.btn {
+  padding: 9px 20px; border-radius: 50px; border: none;
+  font-size: .83rem; font-weight: 700; cursor: pointer; transition: all .2s;
+}
+.btn-primary  { background: linear-gradient(135deg,#e84164,#f0932b); color:#fff; box-shadow:0 4px 15px rgba(232,65,100,0.4); }
+.btn-primary:hover  { transform: translateY(-2px); }
+.btn-secondary { background: rgba(255,255,255,0.09); color: #fff; border: 1.5px solid rgba(255,255,255,0.18); }
+.btn-secondary:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+
+/* ── Tags ─────────────────────────────── */
+.tag { padding:3px 9px; border-radius:50px; font-size:.67rem; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+.tag-purple  { background:rgba(168,85,247,0.2);  color:#c084fc; border:1px solid rgba(168,85,247,0.3); }
+.tag-pink    { background:rgba(236,72,153,0.2);  color:#f472b6; border:1px solid rgba(236,72,153,0.3); }
+.tag-red     { background:rgba(239,68,68,0.2);   color:#f87171; border:1px solid rgba(239,68,68,0.3); }
+.tag-green   { background:rgba(16,185,129,0.2);  color:#34d399; border:1px solid rgba(16,185,129,0.3); }
+.tag-blue    { background:rgba(59,130,246,0.2);  color:#60a5fa; border:1px solid rgba(59,130,246,0.3); }
+.tag-yellow  { background:rgba(251,191,36,0.2);  color:#fbbf24; border:1px solid rgba(251,191,36,0.3); }
+.tag-cyan    { background:rgba(6,182,212,0.2);   color:#22d3ee; border:1px solid rgba(6,182,212,0.3); }
+
+/* ── Confetti ─────────────────────────── */
+.cp {
+  position: fixed; border-radius: 2px; pointer-events: none; z-index: 300;
+  animation: cf linear forwards;
+}
+@keyframes cf {
+  0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ── Float animation (shared) ─────────── */
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ── Win pop ──────────────────────────── */
+@keyframes win-pop {
+  0%   { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+
+/* ── Game screen wrapper ──────────────── */
+.game-screen-wrap {
+  width: 100%; max-width: 680px; padding: 24px 16px 48px;
+}
+
+/* ── Back button ──────────────────────── */
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.15);
+  border-radius: 50px; padding: 7px 16px; font-size: .8rem; font-weight: 600;
+  color: #fff; cursor: pointer; transition: all .2s; margin-bottom: 24px;
+  text-decoration: none;
+}
+.back-btn:hover { background: rgba(255,255,255,0.16); transform: translateX(-2px); }
+
+/* ── Game header ──────────────────────── */
+.game-header { text-align: center; margin-bottom: 20px; }
+.game-header h2 {
+  font-size: 1.8rem; font-weight: 800; margin-bottom: 4px;
+  background: linear-gradient(90deg,#f9ca24,#f0932b,#e74c3c,#a29bfe);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.game-header p { font-size: .82rem; color: #94a3b8; }
+
+/* ── Mode buttons ─────────────────────── */
+.mode-card { border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+.mode-card h2 { font-size: .95rem; margin-bottom: 12px; color: #e2e8f0; }
+.mode-buttons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.mode-btn {
+  padding: 8px 15px; border-radius: 50px; border: 1.5px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.07); color: #fff; font-size: .8rem;
+  font-weight: 600; cursor: pointer; transition: all .2s;
+}
+.mode-btn:hover { background: rgba(255,255,255,0.18); transform: translateY(-2px); }
+.mode-btn.active {
+  background: linear-gradient(135deg,#7c3aed,#a855f7);
+  border-color: #c084fc; box-shadow: 0 4px 18px rgba(124,58,237,0.55);
+}
+
+/* ── Responsive ───────────────────────── */
+@media (max-width: 500px) {
+  .game-screen-wrap { padding: 16px 12px 32px; }
+}

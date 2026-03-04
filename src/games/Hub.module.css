@@ -1,0 +1,78 @@
+.wrap { width: 100%; max-width: 900px; padding: 32px 20px 48px; }
+
+.hero { text-align: center; margin-bottom: 40px; }
+.badge {
+  display: inline-block; background: rgba(168,85,247,0.2);
+  border: 1px solid rgba(168,85,247,0.4); border-radius: 50px;
+  padding: 5px 16px; font-size: .75rem; font-weight: 700; color: #c084fc;
+  letter-spacing: 1.5px; margin-bottom: 16px; text-transform: uppercase;
+}
+.title {
+  font-size: 3rem; font-weight: 900; line-height: 1.1; margin-bottom: 12px;
+  background: linear-gradient(135deg,#f9ca24 0%,#f0932b 30%,#ec4899 60%,#a855f7 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  filter: drop-shadow(0 0 30px rgba(249,202,36,0.3));
+}
+.sub { font-size: 1rem; color: #94a3b8; max-width: 480px; margin: 0 auto; line-height: 1.6; }
+
+.statsBar { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 36px; }
+.statCard { border-radius: 16px; padding: 16px 12px; text-align: center; }
+.statIcon { font-size: 1.6rem; margin-bottom: 6px; }
+.statVal  { font-size: 1.8rem; font-weight: 800; }
+.statLabel { font-size: .7rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; margin-top: 2px; }
+
+.sectionTitle {
+  font-size: .8rem; font-weight: 700; color: #64748b;
+  text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 16px; text-align: left;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(260px,1fr)); gap: 18px; margin-bottom: 40px; }
+
+.card {
+  border-radius: 22px; padding: 24px; cursor: pointer; text-decoration: none; color: inherit;
+  transition: all .28s cubic-bezier(0.34,1.56,0.64,1); position: relative; overflow: hidden;
+  border: 1.5px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.06); backdrop-filter: blur(16px);
+  display: block;
+}
+.card::before { content:''; position:absolute; inset:0; opacity:0; transition:opacity .3s; border-radius:22px; }
+.card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.card:hover::before { opacity: 1; }
+
+.card_ttt   { border-color: rgba(124,58,237,0.35); }
+.card_ttt::before { background: linear-gradient(135deg,rgba(124,58,237,0.2),rgba(168,85,247,0.1)); }
+.card_mem   { border-color: rgba(236,72,153,0.35); }
+.card_mem::before { background: linear-gradient(135deg,rgba(236,72,153,0.2),rgba(249,115,22,0.1)); }
+.card_c4    { border-color: rgba(239,68,68,0.35); }
+.card_c4::before  { background: linear-gradient(135deg,rgba(239,68,68,0.2),rgba(251,191,36,0.1)); }
+.card_snake { border-color: rgba(16,185,129,0.35); }
+.card_snake::before { background: linear-gradient(135deg,rgba(16,185,129,0.2),rgba(6,182,212,0.1)); }
+.card_word  { border-color: rgba(59,130,246,0.35); }
+.card_word::before  { background: linear-gradient(135deg,rgba(59,130,246,0.2),rgba(139,92,246,0.1)); }
+
+.cardIcon  { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+.cardTitle { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 6px; }
+.cardDesc  { font-size: .78rem; color: #94a3b8; line-height: 1.5; margin-bottom: 14px; }
+.cardTags  { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+.cardFooter { display: flex; align-items: center; justify-content: space-between; }
+.cardWins { font-size: .75rem; color: #64748b; font-weight: 600; }
+.cardWins span { color: #fbbf24; font-weight: 800; }
+
+.playBtn {
+  padding: 8px 20px; border-radius: 50px; border: none;
+  font-size: .8rem; font-weight: 700; cursor: pointer; transition: all .2s; color: #fff;
+}
+.playBtn:hover { transform: translateY(-2px) scale(1.05); }
+.play_ttt   { background: linear-gradient(135deg,#7c3aed,#a855f7); }
+.play_mem   { background: linear-gradient(135deg,#ec4899,#f97316); }
+.play_c4    { background: linear-gradient(135deg,#ef4444,#fbbf24); }
+.play_snake { background: linear-gradient(135deg,#10b981,#06b6d4); }
+.play_word  { background: linear-gradient(135deg,#3b82f6,#8b5cf6); }
+
+.tipStrip { border-radius: 16px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+.tipIcon  { font-size: 1.8rem; flex-shrink: 0; }
+.tipText  { font-size: .82rem; color: #cbd5e1; line-height: 1.5; }
+
+@media (max-width: 500px) {
+  .title { font-size: 2.1rem; }
+  .statsBar { grid-template-columns: repeat(2,1fr); }
+}

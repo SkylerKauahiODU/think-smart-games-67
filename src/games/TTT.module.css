@@ -1,0 +1,54 @@
+.modeCard { border-radius: 20px; padding: 18px; margin-bottom: 16px; }
+.modeCard h2 { font-size: .95rem; margin-bottom: 12px; color: #e2e8f0; }
+
+.gridToggle { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.1); font-size:.8rem; color:#cbd5e1; font-weight:600; }
+.switch { position:relative; width:50px; height:26px; cursor:pointer; }
+.switch input { opacity:0; width:0; height:0; }
+.slider { position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(255,255,255,0.15); border-radius:26px; transition:.3s; }
+.slider:before { position:absolute; content:""; height:18px; width:18px; left:4px; bottom:4px; background:#fff; border-radius:50%; transition:.3s; }
+.switch input:checked + .slider { background:linear-gradient(135deg,#06b6d4,#7c3aed); }
+.switch input:checked + .slider:before { transform:translateX(24px); }
+.newBadge { font-size:.78rem; font-weight:700; color:#fbbf24; background:rgba(251,191,36,0.15); border:1px solid rgba(251,191,36,0.35); border-radius:50px; padding:2px 8px; margin-left:3px; }
+
+.players { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
+.player { flex:1; border-radius:14px; padding:10px 8px; text-align:center; border:2px solid transparent; transition:all .3s; }
+.activePlayer { border-color:#fbbf24 !important; box-shadow:0 0 20px rgba(251,191,36,0.35); }
+.vs { font-size:.85rem; font-weight:800; color:#475569; }
+.sym { font-size:1.8rem; }
+.pname { font-size:.68rem; font-weight:600; color:#94a3b8; margin-top:2px; }
+.pscore { font-size:1.3rem; font-weight:800; }
+
+.status { border-radius:50px; padding:9px 20px; margin-bottom:14px; font-size:.88rem; font-weight:600; min-height:40px; display:flex; align-items:center; justify-content:center; }
+
+.board { display:grid; gap:7px; border-radius:20px; padding:12px; margin-bottom:14px; }
+.grid3 { grid-template-columns: repeat(3,1fr); }
+.grid5 { grid-template-columns: repeat(5,1fr); }
+
+.cell {
+  aspect-ratio:1; background:rgba(255,255,255,0.07); border-radius:12px;
+  border:1.5px solid rgba(255,255,255,0.13); cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition:all .2s; font-size:2.4rem; user-select:none;
+}
+.grid5 .cell { font-size:1.6rem; border-radius:9px; }
+.cell:hover:not(.taken) { background:rgba(255,255,255,0.16); transform:scale(1.06); }
+.taken { cursor:default; }
+.xcell { border-color:rgba(248,113,113,0.55); background:rgba(239,68,68,0.14); }
+.ocell { border-color:rgba(167,139,250,0.55); background:rgba(139,92,246,0.14); }
+.winner { animation: pulse .6s ease-in-out infinite alternate; border-color:#fbbf24 !important; background:rgba(251,191,36,0.18) !important; }
+@keyframes pulse { from{box-shadow:0 0 8px rgba(251,191,36,0.4);}to{box-shadow:0 0 28px rgba(251,191,36,0.95);} }
+.symInner { animation: pop .22s cubic-bezier(.36,.07,.19,.97); display:block; }
+@keyframes pop { 0%{transform:scale(0) rotate(-20deg);opacity:0;}80%{transform:scale(1.15) rotate(5deg);}100%{transform:scale(1) rotate(0);opacity:1;} }
+
+.hint { background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); border-radius:14px; padding:11px 14px; margin-bottom:12px; font-size:.78rem; line-height:1.5; color:#e2e8f0; display:flex; align-items:flex-start; gap:7px; }
+
+.controls { display:flex; gap:8px; justify-content:center; margin-bottom:12px; flex-wrap:wrap; }
+.undoBtn { padding:9px 20px; border-radius:50px; border:none; font-size:.83rem; font-weight:700; cursor:pointer; transition:all .2s; background:linear-gradient(135deg,#fbbf24,#f0932b); color:#1a1a2e; }
+.undoBtn:disabled { opacity:.35; cursor:not-allowed; }
+.undoBtn:not(:disabled):hover { transform:translateY(-2px); }
+
+.tips { border-radius:14px; padding:12px 14px; }
+.tips h3 { font-size:.72rem; color:#a78bfa; margin-bottom:7px; letter-spacing:1px; text-transform:uppercase; }
+.tipsGrid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+.tipItem { background:rgba(255,255,255,0.04); border-radius:10px; padding:7px 9px; font-size:.7rem; color:#94a3b8; line-height:1.4; border-left:3px solid #7c3aed; }
+.tipItem strong { color:#e2e8f0; display:block; margin-bottom:2px; }
